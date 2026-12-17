@@ -1,34 +1,38 @@
-import math
 
-print("Polygon Area Calculator")
-print("1. Square")
-print("2. Rectangle")
-print("3. Triangle")
-print("4. Circle")
+from sklearn.tree import DecisionTreeClassifier
 
-choice = int(input("Enter your choice: "))
+# Training data
+# [Study Hours, Attendance]
+X = [
+    [2, 40],
+    [3, 50],
+    [5, 70],
+    [6, 80],
+    [8, 90],
+    [9, 95]
+]
 
-if choice == 1:
-    side = float(input("Enter side: "))
-    area = side * side
-    print("Area of Square:", area)
+# Output classes
+y = [
+    "Fail",
+    "Fail",
+    "Pass",
+    "Pass",
+    "Pass",
+    "Pass"
+]
 
-elif choice == 2:
-    length = float(input("Enter length: "))
-    width = float(input("Enter width: "))
-    area = length * width
-    print("Area of Rectangle:", area)
+# Create classifier
+model = DecisionTreeClassifier()
 
-elif choice == 3:
-    base = float(input("Enter base: "))
-    height = float(input("Enter height: "))
-    area = 0.5 * base * height
-    print("Area of Triangle:", area)
+# Train the model
+model.fit(X, y)
 
-elif choice == 4:
-    radius = float(input("Enter radius: "))
-    area = math.pi * radius * radius
-    print("Area of Circle:", area)
+# Take user input
+hours = float(input("Enter study hours: "))
+attendance = float(input("Enter attendance percentage: "))
 
-else:
-    print("Invalid choice")
+# Predict output
+result = model.predict([[hours, attendance]])
+
+print("Classifier Output:", result[0])
